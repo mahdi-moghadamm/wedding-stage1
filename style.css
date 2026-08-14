@@ -1,0 +1,5738 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&family=Montserrat:wght@300;400;500&family=Vazirmatn:wght@300;400;500&display=swap');
+
+
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+:root {
+    --ivory: #f8f2e8;
+    --text: #675d52;
+    --blue: #526e86;
+    --blue-light: #66829a;
+    --gold: #c9aa70;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--ivory);
+    color: var(--text);
+    font-family: "Vazirmatn", sans-serif;
+}
+
+
+/* =====================================================
+   OPENING SCREEN
+===================================================== */
+
+.opening-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fffdf8 0%,
+            #f8f1e7 42%,
+            #e9ded0 100%
+        );
+
+    --ornament: rgba(96,127,153,0.25);
+}
+
+
+/* =====================================================
+   OPENING BACKGROUND
+===================================================== */
+
+.opening-background {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 43%,
+            rgba(255,255,255,0.95) 0%,
+            rgba(255,255,255,0.5) 25%,
+            transparent 55%
+        ),
+        radial-gradient(
+            ellipse at -5% 10%,
+            rgba(96,127,153,0.28),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 105% 90%,
+            rgba(96,127,153,0.22),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(201,170,112,0.15),
+            transparent 28%
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(100,80,60,0.018) 0px,
+            rgba(100,80,60,0.018) 1px,
+            transparent 1px,
+            transparent 5px
+        );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   OPENING FRAME
+===================================================== */
+
+.opening-screen::before {
+    content: "";
+
+    position: absolute;
+    inset: 18px;
+
+    border: 1px solid rgba(201,170,112,0.48);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.6),
+        0 0 35px rgba(201,170,112,0.08);
+
+    pointer-events: none;
+}
+
+.opening-screen::after {
+    content: "";
+
+    position: absolute;
+    inset: 27px;
+
+    border: 1px solid rgba(96,127,153,0.18);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   OPENING ORNAMENTS
+===================================================== */
+
+.opening-screen .opening-background::before {
+    content: "❦";
+
+    position: absolute;
+
+    top: 45px;
+    left: 35px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 95px;
+
+    color: var(--ornament);
+
+    transform: rotate(-25deg);
+}
+
+.opening-screen .opening-background::after {
+    content: "❦";
+
+    position: absolute;
+
+    right: 35px;
+    bottom: 45px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 95px;
+
+    color: var(--ornament);
+
+    transform: rotate(155deg);
+}
+
+.opening-content::before {
+    content: "✽";
+
+    position: absolute;
+
+    top: -145px;
+    right: -85px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 100px;
+
+    color: rgba(96,127,153,0.13);
+
+    transform: rotate(20deg);
+}
+
+.opening-content::after {
+    content: "❀";
+
+    position: absolute;
+
+    bottom: -150px;
+    left: -80px;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 105px;
+
+    color: rgba(201,170,112,0.15);
+
+    transform: rotate(-15deg);
+}
+
+
+/* =====================================================
+   OPENING CONTENT
+===================================================== */
+
+.opening-content {
+    position: relative;
+    z-index: 5;
+
+    width: 300px;
+    height: 300px;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    transform: translateY(-2vh);
+}
+
+
+/* =====================================================
+   WAX SEAL
+===================================================== */
+
+.wax-seal {
+    position: relative;
+
+    width: 118px;
+    height: 118px;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            rgba(255,255,255,0.2),
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 65% 70%,
+            rgba(0,0,0,0.15),
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #7896ad,
+            #5d7d97 50%,
+            #45657e
+        );
+
+    box-shadow:
+        0 18px 32px rgba(54,70,82,0.25),
+        0 5px 10px rgba(54,70,82,0.16),
+        inset 5px 5px 12px rgba(255,255,255,0.17),
+        inset -8px -8px 13px rgba(30,45,60,0.22);
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease;
+}
+
+.wax-seal::before {
+    content: "";
+
+    position: absolute;
+    inset: -31px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(201,170,112,0.48);
+
+    box-shadow:
+        0 0 0 7px rgba(255,255,255,0.35),
+        0 0 0 8px rgba(201,170,112,0.14),
+        0 0 30px rgba(201,170,112,0.12);
+
+    z-index: -1;
+}
+
+.wax-seal::after {
+    content: "";
+
+    position: absolute;
+    inset: 7px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    box-shadow:
+        inset 0 0 0 1px rgba(30,45,60,0.08);
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   SEAL ORNAMENT
+===================================================== */
+
+.seal-ornament {
+    position: relative;
+    z-index: 3;
+
+    width: 60px;
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #f5e9cf;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 46px;
+
+    text-shadow:
+        1px 2px 2px rgba(30,45,60,0.35),
+        -1px -1px 1px rgba(255,255,255,0.25);
+
+    filter: drop-shadow(
+        0 2px 2px rgba(30,45,60,0.18)
+    );
+}
+
+
+/* =====================================================
+   OPEN MESSAGE
+===================================================== */
+
+.open-message {
+    position: absolute;
+
+    bottom: -78px;
+
+    width: 100vw;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: 300;
+
+    color: #665b50;
+
+    letter-spacing: 0.2px;
+
+    opacity: 0.8;
+
+    animation:
+        gentleBreathing
+        3.5s
+        ease-in-out
+        infinite;
+}
+
+@keyframes gentleBreathing {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================================
+   LIGHT TRANSITION
+===================================================== */
+
+.light-transition {
+    position: fixed;
+
+    z-index: 200;
+
+    left: 50%;
+    top: 50%;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,1) 0%,
+            rgba(255,250,232,0.98) 25%,
+            rgba(248,224,170,0.65) 50%,
+            rgba(255,255,255,0) 72%
+        );
+
+    filter: blur(2px);
+}
+
+body.invitation-opening .light-transition {
+    opacity: 1;
+
+    animation:
+        luxuryLightReveal
+        2.1s
+        cubic-bezier(0.65,0,0.35,1)
+        forwards;
+}
+
+@keyframes luxuryLightReveal {
+
+    0% {
+        transform:
+            translate(-50%,-50%)
+            scale(0);
+
+        opacity: 0;
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    55% {
+        transform:
+            translate(-50%,-50%)
+            scale(18);
+
+        opacity: 1;
+    }
+
+    78% {
+        transform:
+            translate(-50%,-50%)
+            scale(35);
+
+        opacity: 1;
+        }
+
+    100% {
+        transform:
+            translate(-50%,-50%)
+            scale(55);
+
+        opacity: 0;
+    }
+}
+
+
+/* =====================================================
+   MAIN INVITATION
+===================================================== */
+
+.main-invitation {
+    position: relative;
+
+    min-height: auto;
+
+    overflow: hidden;
+
+    background: var(--ivory);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(1.025);
+
+    transition:
+        opacity 1.1s ease,
+        transform 1.4s ease;
+}
+
+body.invitation-open .main-invitation {
+    opacity: 1;
+    visibility: visible;
+
+    transform: scale(1);
+}
+
+
+/* =====================================================
+   MAIN BACKGROUND
+===================================================== */
+
+.main-background {
+    position: absolute;
+    inset: 0;
+
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 30%,
+            rgba(255,255,255,0.95),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 15% 80%,
+            rgba(96,127,153,0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(201,170,112,0.10),
+            transparent 30%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   HERO PHOTO
+===================================================== */
+
+.hero-background {
+    position: relative;
+
+    width: 100%;
+    height: 360px;
+
+    overflow: hidden;
+
+    z-index: 1;
+
+    margin: 0;
+    padding: 0;
+}
+
+.hero-background img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center top;
+
+    margin: 0 auto;
+    padding: 0;
+
+    border-radius: 0;
+}
+
+
+/* =====================================================
+   HERO OVERLAY
+===================================================== */
+
+.hero-overlay {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 200px;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(248,242,232,0) 0%,
+            rgba(248,242,232,0.05) 15%,
+            rgba(248,242,232,0.18) 35%,
+            rgba(248,242,232,0.42) 55%,
+            rgba(248,242,232,0.72) 75%,
+            rgba(248,242,232,0.93) 90%,
+            #f8f2e8 100%
+        );
+}
+
+.hero-background::after {
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 110px;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(248,242,232,0) 0%,
+            rgba(248,242,232,0.08) 20%,
+            rgba(248,242,232,0.28) 45%,
+            rgba(248,242,232,0.60) 70%,
+            rgba(248,242,232,0.95) 92%,
+            #f8f2e8 100%
+        );
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main-content {
+    position: relative;
+
+    z-index: 3;
+
+    width: min(90%, 430px);
+
+    margin: -45px auto 0;
+
+    padding:
+        0
+        20px
+        20px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   HERO ORNAMENT
+===================================================== */
+
+.hero-ornament {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 15px;
+
+    color: rgba(201,170,112,0.75);
+
+    margin-bottom: 5px;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    animation:
+        heroReveal
+        1.4s
+        ease
+        forwards;
+}
+
+
+/* =====================================================
+   COUPLE NAME
+===================================================== */
+
+.couple-name {
+    direction: ltr;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size: 42px;
+
+    font-weight: 400;
+
+    letter-spacing: 1px;
+
+    line-height: 1.2;
+
+    white-space: nowrap;
+
+    color: #526e86;
+
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.8);
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    animation:
+        heroReveal
+        1.5s
+        ease
+        0.3s
+        forwards;
+}
+
+
+/* =====================================================
+   INTRODUCTION
+===================================================== */
+
+.introduction-text {
+    margin: 28px auto 0;
+
+    width: max-content;
+    max-width: 100%;
+
+    white-space: nowrap;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 12px;
+    font-weight: 300;
+
+    line-height: 2.2;
+
+    color: #675d52;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    animation:
+        heroReveal
+        1.5s
+        ease
+        0.55s
+        forwards;
+}
+
+
+/* =====================================================
+   HERO DIVIDER
+===================================================== */
+
+.hero-divider {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin:
+        35px auto
+        30px;
+
+    width: 190px;
+
+    opacity: 0;
+
+    animation:
+        heroReveal
+        1.5s
+        ease
+        0.75s
+        forwards;
+}
+
+.hero-divider span {
+    display: block;
+
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.55)
+        );
+}
+
+.hero-divider span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.55)
+        );
+}
+
+.hero-divider i {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-style: normal;
+
+    font-size: 13px;
+
+    color: #c9aa70;
+}
+
+
+/* =====================================================
+   PERSIAN POETRY
+===================================================== */
+
+.hero-love-text {
+    font-family:
+        "Noto Nastaliq Urdu",
+        "IranNastaliq",
+        "B Nazanin",
+        serif;
+
+    font-size: 21px;
+
+    font-weight: 400;
+
+    line-height: 2.5;
+
+    color: #75685b;
+
+    margin: 0 auto;
+
+    max-width: 330px;
+
+    direction: rtl;
+
+    text-align: center;
+
+    letter-spacing: 0;
+
+    opacity: 0;
+
+    transform: translateY(15px);
+
+    animation:
+        heroReveal
+        1.5s
+        ease
+        0.9s
+        forwards;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.7);
+}
+
+
+/* =====================================================
+   SCROLL HINT
+===================================================== */
+
+.scroll-hint {
+    position: relative;
+
+    margin-top: 15px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #8c8174;
+
+    font-size: 10px;
+
+    letter-spacing: 0.5px;
+
+    opacity: 0;
+
+    animation:
+        scrollHintReveal
+        1.5s
+        ease
+        1.3s
+        forwards;
+}
+
+.scroll-arrow {
+    font-size: 20px;
+
+    color: #66829a;
+
+    animation:
+        arrowFloat
+        2s
+        ease-in-out
+        infinite;
+}
+
+
+/* =====================================================
+   HERO ANIMATIONS
+===================================================== */
+
+@keyframes heroReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scrollHintReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translateY(0);
+    }
+}
+
+@keyframes arrowFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+
+/* =====================================================
+   STAGE 3 — WEDDING DETAILS
+===================================================== */
+
+.wedding-details {
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 100px 20px 120px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255,255,255,0.95),
+            transparent 45%
+        ),
+        linear-gradient(
+            to bottom,
+            #f8f2e8 0%,
+            #f5eee3 100%
+        );
+
+    text-align: center;
+}
+
+.wedding-details::before {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    top: -180px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.10),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   DETAILS HEADER
+===================================================== */
+
+.details-ornament {
+    position: relative;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 45px;
+
+    color: rgba(201,170,112,0.75);
+
+    margin-bottom: 10px;
+}
+
+.details-kicker {
+    position: relative;
+
+    margin: 0 0 12px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 11px;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+}
+
+.details-title {
+    position: relative;
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    color: #526e86;
+
+    line-height: 1.8;
+}
+
+
+/* =====================================================
+   DETAILS DIVIDER
+===================================================== */
+
+.details-divider {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 190px;
+
+    margin: 25px auto 40px;
+}
+
+.details-divider span {
+    display: block;
+
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.55)
+        );
+}
+
+.details-divider span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.55)
+        );
+}
+
+.details-divider i {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 13px;
+
+    font-style: normal;
+
+    color: #c9aa70;
+}
+
+
+/* =====================================================
+   WEDDING DATE
+===================================================== */
+
+.wedding-date {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 28px;
+
+    width: 100%;
+    max-width: 350px;
+
+    padding: 25px 0;
+}
+
+.date-side {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 4px;
+
+    min-width: 105px;
+}
+
+.date-side span {
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    color: #817568;
+}
+
+.date-side strong {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 48px;
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    color: #526e86;
+}
+
+.date-side:last-child strong {
+    font-size: 30px;
+
+    letter-spacing: 2px;
+}
+
+.date-line {
+    width: 1px;
+
+    height: 80px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent,
+            rgba(201,170,112,0.65),
+            transparent
+        );
+}
+
+
+/* =====================================================
+   DATE NUMBERS
+===================================================== */
+
+.date-number,
+.date-year {
+    font-family:
+        "Montserrat",
+        sans-serif;
+
+    font-weight: 400;
+
+    font-variant-numeric: lining-nums;
+
+    direction: ltr;
+
+    unicode-bidi: isolate;
+
+    letter-spacing: 1.5px;
+}
+
+.date-number {
+    font-size: 58px;
+    line-height: 1;
+}
+
+.date-year {
+    font-size: 48px;
+    line-height: 1;
+}
+
+
+/* =====================================================
+   DETAILS MESSAGE
+===================================================== */
+
+.details-message {
+    max-width: 320px;
+
+    margin: 30px auto 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 300;
+
+    line-height: 2.2;
+
+    color: #75685b;
+}
+
+
+/* =====================================================
+   COUNTDOWN
+   ===================================================== */
+
+.countdown {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+
+    margin-top: 45px;
+}
+
+.countdown-item {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 70px;
+    height: 78px;
+
+    border: 1px solid rgba(201,170,112,0.28);
+
+    background:
+        rgba(255,255,255,0.28);
+
+    box-shadow:
+        0 8px 25px rgba(96,127,153,0.06);
+
+    backdrop-filter: blur(4px);
+}
+
+.countdown-item strong {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 27px;
+
+    font-weight: 500;
+
+    color: #526e86;
+
+    line-height: 1.1;
+}
+
+.countdown-item span {
+    margin-top: 6px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 300;
+
+    color: #8c8174;
+}
+
+
+/* =====================================================
+   STORY PHOTO
+===================================================== */
+
+.story-photo {
+    position: relative;
+
+    width: 100%;
+
+    height: 55vh;
+    min-height: 380px;
+
+    overflow: hidden;
+
+    background: var(--ivory);
+}
+
+.story-photo-image {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.story-photo-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center center;
+}
+
+.story-photo-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            to bottom,
+            var(--ivory) 0%,
+            rgba(248,242,232,0.65) 8%,
+            rgba(248,242,232,0) 25%,
+            rgba(248,242,232,0) 70%,
+            rgba(248,242,232,0.55) 88%,
+            var(--ivory) 100%
+        );
+}
+
+
+/* =====================================================
+   STAGE 4 — LUXURY TIMELINE ICONS
+===================================================== */
+
+.wedding-timeline {
+    position: relative;
+    width: 100%;
+    min-height: 720px;
+
+    padding: 90px 20px 110px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255,255,255,0.95),
+            transparent 45%
+        ),
+        linear-gradient(
+            to bottom,
+            #f8f2e8,
+            #f5eee3
+        );
+
+    text-align: center;
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.timeline-ornament {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 42px;
+
+    color: rgba(201,170,112,0.75);
+
+    line-height: 1;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   KICKER
+========================================= */
+
+.timeline-kicker {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.timeline-title {
+    margin: 0;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 400;
+
+    color: #526e86;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.timeline-divider {
+    width: 190px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 24px auto 50px;
+}
+
+.timeline-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.timeline-divider span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.timeline-divider i {
+    font-family: "Cormorant Garamond", serif;
+
+    font-style: normal;
+
+    font-size: 13px;
+
+    color: #c9aa70;
+}
+
+
+/* =====================================================
+   TIMELINE
+===================================================== */
+
+/* =========================================
+   TIMELINE — WEDDING TIME
+========================================= */
+
+.minimal-time {
+    position: absolute;
+
+    left: calc(50% + 48px);
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 26px;
+    font-weight: 400;
+
+    line-height: 1;
+
+    color: #526e86;
+
+    direction: rtl;
+    white-space: nowrap;
+
+    letter-spacing: 1px;
+
+    text-align: center;
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.85);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-timeline .minimal-time {
+
+        left: calc(50% + 45px);
+
+        font-family: "Vazirmatn", sans-serif;
+
+        font-size: 23px;
+
+        font-weight: 400;
+
+        line-height: 1;
+
+        color: #526e86;
+
+        letter-spacing: 1px;
+
+        direction: rtl;
+
+        white-space: nowrap;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .wedding-timeline .minimal-time {
+
+        left: calc(50% + 42px);
+
+        font-family: "Vazirmatn", sans-serif;
+
+        font-size: 21px;
+
+        font-weight: 400;
+
+        line-height: 1;
+
+        color: #526e86;
+
+        letter-spacing: 0.8px;
+
+        direction: rtl;
+
+        white-space: nowrap;
+    }
+}
+.ring {
+    position: absolute;
+
+    width: 22px;
+    height: 22px;
+
+    border: 2px solid #526e86;
+
+    border-radius: 50%;
+}
+
+.ring-one {
+    transform: translate(-5px, -3px);
+}
+
+.ring-two {
+    transform: translate(5px, 3px);
+}
+
+
+/* =========================================
+   DANCE
+========================================= */
+
+.dance-icon {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 30px;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   CAMERA
+========================================= */
+
+.camera-body {
+    position: relative;
+
+    width: 27px;
+    height: 20px;
+
+    border: 2px solid #526e86;
+
+    border-radius: 4px;
+}
+
+.camera-lens {
+    position: absolute;
+
+    width: 9px;
+    height: 9px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 2px solid #526e86;
+
+    border-radius: 50%;
+}
+
+.camera-flash {
+    position: absolute;
+
+    width: 7px;
+    height: 4px;
+
+    top: -6px;
+    left: 4px;
+
+    border: 2px solid #526e86;
+
+    border-bottom: none;
+
+    border-radius: 3px 3px 0 0;
+}
+
+
+/* =========================================
+   FOOD
+========================================= */
+
+.food-icon {
+    gap: 5px;
+}
+
+.food-icon .fork,
+.food-icon .spoon {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 25px;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
+.timeline-bottom-ornament {
+    margin-top: 35px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 18px;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-timeline {
+        padding-top: 75px;
+    }
+
+    .timeline-title {
+        font-size: 20px;
+    }
+
+    .minimal-timeline {
+        max-width: 230px;
+    }
+
+    .minimal-timeline-item {
+        height: 101px;
+    }
+
+    .minimal-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .minimal-time {
+        left: calc(50% + 45px);
+
+        font-size: 23px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .wedding-timeline {
+        padding-top: 70px;
+    }
+
+    .timeline-divider {
+        width: 170px;
+    }
+
+    .minimal-timeline {
+        max-width: 220px;
+    }
+
+    .minimal-timeline-item {
+        height: 94px;
+    }
+
+    .minimal-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .minimal-time {
+        left: calc(50% + 42px);
+
+        font-size: 21px;
+    }
+}
+/* =====================================================
+   FINAL TIMELINE POLISH
+===================================================== */
+
+.wedding-timeline {
+    position: relative;
+}
+
+/* ---------- TOP DECORATIVE LINE ---------- */
+
+.timeline-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 210px;
+    margin: 25px auto 50px;
+    gap: 10px;
+}
+
+.timeline-divider span {
+    display: block;
+    width: 70px;
+    height: 1px;
+    flex: none;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(201,170,112,0.75)
+    );
+}
+
+.timeline-divider span:last-child {
+    background: linear-gradient(
+        to left,
+        transparent,
+        rgba(201,170,112,0.75)
+    );
+}
+
+.timeline-divider i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    height: 18px;
+
+    font-style: normal;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 13px;
+
+    color: #c9aa70;
+}
+
+
+/* =====================================================
+   CENTRAL DECORATIVE LINE
+===================================================== */
+
+.minimal-timeline {
+    position: relative;
+}
+
+.minimal-timeline::before {
+    content: "";
+
+    position: absolute;
+
+    top: 25px;
+    bottom: 25px;
+
+    left: 50%;
+
+    width: 1px;
+
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(201,170,112,0.65) 12%,
+        rgba(201,170,112,0.65) 88%,
+        transparent
+    );
+
+    z-index: 0;
+}
+
+
+/* =====================================================
+   ICON BASE
+===================================================== */
+
+.minimal-icon {
+    position: relative;
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f8f2e8;
+
+    border: 1px solid rgba(201,170,112,0.65);
+
+    box-shadow:
+        0 0 0 5px #f8f2e8,
+        0 6px 18px rgba(82,110,134,0.10);
+
+    z-index: 2;
+
+    color: #526e86;
+}
+
+
+/* =====================================================
+   LOCATION — PIN
+===================================================== */
+
+.location-icon span {
+    position: relative;
+
+    display: block;
+
+    width: 19px;
+    height: 19px;
+
+    border: 2px solid #526e86;
+
+    border-radius: 50% 50% 50% 0;
+
+    transform: rotate(-45deg);
+}
+
+.location-icon span::after {
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    top: 50%;
+    left: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+
+    border: 1.5px solid #526e86;
+
+    border-radius: 50%;
+}
+
+
+/* =====================================================
+   RINGS — TWO REAL RINGS
+===================================================== */
+
+.rings-icon .ring {
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    border: 2px solid #526e86;
+
+    border-radius: 50%;
+
+    background: transparent;
+}
+
+.rings-icon .ring-one {
+    transform: translate(-5px, -3px);
+}
+
+.rings-icon .ring-two {
+    transform: translate(5px, 3px);
+}
+
+
+/* =====================================================
+   DANCE — ELEGANT MUSIC
+===================================================== */
+
+.dance-icon {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 31px;
+
+    line-height: 1;
+
+    color: #526e86;
+}
+
+
+/* =====================================================
+   CAMERA — CLEAN ICON
+===================================================== */
+
+.camera-body {
+    position: relative;
+
+    width: 29px;
+    height: 21px;
+
+    border: 2px solid #526e86;
+
+    border-radius: 4px;
+}
+
+.camera-body::before {
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 4px;
+
+    top: -6px;
+    left: 4px;
+
+    border: 2px solid #526e86;
+
+    border-bottom: none;
+
+    border-radius: 3px 3px 0 0;
+}
+
+.camera-lens {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 2px solid #526e86;
+
+    border-radius: 50%;
+}
+
+.camera-flash {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    top: 3px;
+    right: 3px;
+
+    background: #c9aa70;
+
+    border-radius: 50%;
+}
+
+
+/* =====================================================
+   FOOD — FORK + SPOON
+===================================================== */
+
+.food-icon {
+    gap: 8px;
+}
+
+.food-icon .fork,
+.food-icon .spoon {
+    position: relative;
+
+    display: block;
+
+    width: 8px;
+    height: 29px;
+
+    color: #526e86;
+
+    font-size: 0;
+
+    border-left: 2px solid #526e86;
+    border-right: 2px solid #526e86;
+}
+
+
+/* FORK */
+
+.food-icon .fork {
+    border-left: 2px solid transparent;
+    border-right: 2px solid transparent;
+}
+
+.food-icon .fork::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -4px;
+
+    width: 10px;
+    height: 12px;
+
+    border-left: 2px solid #526e86;
+    border-right: 2px solid #526e86;
+}
+
+.food-icon .fork::after {
+    content: "";
+
+    position: absolute;
+
+    left: -4px;
+    bottom: 0;
+
+    width: 10px;
+    height: 18px;
+
+    border-left: 2px solid #526e86;
+    border-right: 2px solid #526e86;
+
+    border-radius: 0 0 4px 4px;
+}
+
+
+/* SPOON */
+
+.food-icon .spoon {
+    border: none;
+}
+
+.food-icon .spoon::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -4px;
+
+    width: 13px;
+    height: 16px;
+
+    border: 2px solid #526e86;
+
+    border-radius: 50%;
+}
+
+.food-icon .spoon::after {
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 15px;
+
+    left: 1px;
+    bottom: 0;
+
+    background: #526e86;
+}
+
+
+/* =====================================================
+   TIME
+===================================================== */
+
+.minimal-time {
+    position: absolute;
+
+    left: calc(50% + 48px);
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 25px;
+
+    font-weight: 400;
+
+    color: #526e86;
+
+    direction: rtl;
+
+    white-space: nowrap;
+
+    letter-spacing: 1px;
+
+    line-height: 1;
+}
+
+
+/* =====================================================
+   BOTTOM ORNAMENT
+===================================================== */
+
+.timeline-bottom-ornament {
+    margin-top: 35px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 18px;
+
+    color: #c9aa70;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .minimal-timeline::before {
+        top: 20px;
+        bottom: 20px;
+    }
+
+    .minimal-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .minimal-time {
+        left: calc(50% + 45px);
+        font-size: 23px;
+    }
+
+    .timeline-divider {
+        width: 180px;
+    }
+
+    .timeline-divider span {
+        width: 58px;
+    }
+}
+
+
+@media (max-width: 380px) {
+
+    .minimal-time {
+        left: calc(50% + 42px);
+        font-size: 21px;
+    }
+
+    .timeline-divider {
+        width: 170px;
+    }
+
+    .timeline-divider span {
+        width: 52px;
+    }
+}
+/* =========================================
+   TIMELINE — TIME LABEL
+========================================= */
+
+.minimal-time {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-time {
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: #526e86;
+    white-space: nowrap;
+}
+
+.timeline-time-label {
+    font-family: "Vazirmatn", sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    color: #8c8174;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   RICE BOWL
+========================================= */
+
+.rice-bowl {
+    position: relative;
+
+    width: 30px;
+    height: 17px;
+
+    border: 2px solid #526e86;
+
+    border-top: none;
+
+    border-radius: 0 0 18px 18px;
+
+    margin-top: 7px;
+}
+
+.rice-bowl::before {
+    content: "";
+
+    position: absolute;
+
+    width: 34px;
+    height: 7px;
+
+    left: 50%;
+    top: -4px;
+
+    transform: translateX(-50%);
+
+    border: 2px solid #526e86;
+
+    border-radius: 50%;
+}
+
+.rice-bowl::after {
+    content: "•••";
+
+    position: absolute;
+
+    left: 50%;
+    top: -8px;
+
+    transform: translateX(-50%);
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .timeline-time {
+        font-size: 23px;
+    }
+
+    .timeline-time-label {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .timeline-time {
+        font-size: 21px;
+    }
+
+    .timeline-time-label {
+        font-size: 8px;
+    }
+}
+/* =========================================
+   STAGE 5 — WEDDING LOCATION
+========================================= */
+
+.wedding-location {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 90px 20px 100px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(255,255,255,0.95),
+            transparent 45%
+        ),
+        linear-gradient(
+            to bottom,
+            #f5eee3 0%,
+            #f8f2e8 100%
+        );
+}
+
+
+/* =========================================
+   SOFT GOLDEN GLOW
+========================================= */
+
+.wedding-location::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 430px;
+    height: 430px;
+
+    top: -210px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.12),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.location-ornament {
+
+    position: relative;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 43px;
+
+    line-height: 1;
+
+    color:
+        rgba(201,170,112,0.75);
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   KICKER
+========================================= */
+
+.location-kicker {
+
+    position: relative;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.location-title {
+
+    position: relative;
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 24px;
+
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   DECORATIVE DIVIDER
+========================================= */
+
+.location-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 190px;
+
+    margin: 23px auto 32px;
+}
+
+.location-divider span {
+
+    display: block;
+
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.location-divider span:last-child {
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.location-divider i {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 13px;
+
+    font-style: normal;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   VENUE NAME
+========================================= */
+
+.location-venue {
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 20px;
+
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   ADDRESS
+========================================= */
+
+.location-address {
+
+    width: min(100%, 330px);
+
+    margin: 12px auto 30px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    line-height: 2.2;
+
+    color: #75685b;
+}
+
+
+/* =========================================
+   MAP PREVIEW
+========================================= */
+
+.location-map {
+
+    position: relative;
+
+    width: min(100%, 350px);
+
+    height: 220px;
+
+    overflow: hidden;
+
+    border:
+        1px solid rgba(201,170,112,0.35);
+
+    background: #e7e2d7;
+
+    box-shadow:
+        0 18px 45px
+        rgba(82,110,134,0.10);
+}
+
+
+/* =========================================
+   MAP BACKGROUND
+========================================= */
+
+.location-map-background {
+
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e8e4da,
+            #ddd8ca
+        );
+}
+
+
+/* =========================================
+   ROADS
+========================================= */
+
+.map-road {
+
+    position: absolute;
+
+    height: 3px;
+
+    background:
+        rgba(255,255,255,0.85);
+
+    box-shadow:
+        0 0 0 1px
+        rgba(150,140,120,0.10);
+
+    transform-origin: center;
+}
+
+.map-road-1 {
+
+    width: 130%;
+
+    top: 45%;
+
+    left: -15%;
+
+    transform: rotate(-15deg);
+}
+
+.map-road-2 {
+
+    width: 125%;
+
+    top: 68%;
+
+    left: -12%;
+
+    transform: rotate(23deg);
+}
+
+.map-road-3 {
+
+    width: 100%;
+
+    top: 22%;
+
+    left: 8%;
+
+    transform: rotate(72deg);
+}
+
+
+/* =========================================
+   LOCATION PIN
+========================================= */
+
+.location-pin {
+
+    position: absolute;
+
+    left: 50%;
+    top: 47%;
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius:
+        50% 50% 50% 0;
+
+    background: #526e86;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-45deg);
+
+    box-shadow:
+        0 9px 20px
+        rgba(82,110,134,0.28);
+}
+
+.location-pin span {
+
+    font-size: 14px;
+
+    color: #f8f2e8;
+
+    transform: rotate(45deg);
+}
+
+
+/* =========================================
+   MAP LABEL
+========================================= */
+
+.location-map-label {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: calc(47% + 35px);
+
+    transform: translateX(-50%);
+
+    padding: 5px 12px;
+
+    white-space: nowrap;
+
+    background:
+        rgba(248,242,232,0.92);
+
+    border:
+        1px solid rgba(201,170,112,0.32);
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 9px;
+
+    color: #526e86;
+
+    box-shadow:
+        0 5px 15px
+        rgba(82,110,134,0.08);
+}
+
+
+/* =========================================
+   MAP PLACEHOLDER
+========================================= */
+
+.location-map-placeholder {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: center;
+
+    padding-bottom: 14px;
+
+    background:
+        linear-gradient(
+            to bottom,
+            transparent 50%,
+            rgba(248,242,232,0.25)
+        );
+
+    pointer-events: none;
+}
+
+.location-map-placeholder span {
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 9px;
+
+    font-weight: 300;
+
+    color: #75685b;
+
+    opacity: 0.8;
+}
+
+
+/* =========================================
+   MAP BUTTON
+========================================= */
+
+.location-map-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 9px;
+
+    min-width: 150px;
+
+    margin-top: 25px;
+
+    padding: 11px 22px;
+
+    border:
+        1px solid rgba(201,170,112,0.55);
+
+    background:
+        rgba(255,255,255,0.35);
+
+    color: #526e86;
+
+    text-decoration: none;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.location-map-button:hover {
+
+    transform: translateY(-2px);
+
+    background:
+        rgba(255,255,255,0.7);
+
+    box-shadow:
+        0 8px 22px
+        rgba(82,110,134,0.10);
+}
+
+.location-button-icon {
+
+    font-size: 17px;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
+.location-bottom-ornament {
+
+    margin-top: 45px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 14px;
+
+    color:
+        rgba(201,170,112,0.65);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-location {
+
+        padding:
+            75px 18px 90px;
+    }
+
+    .location-title {
+
+        font-size: 21px;
+    }
+
+    .location-venue {
+
+        font-size: 18px;
+    }
+
+    .location-address {
+
+        font-size: 10px;
+
+        max-width: 310px;
+    }
+
+    .location-map {
+        width: 100%;
+
+        height: 205px;
+    }
+
+    .location-map-button {
+
+        min-width: 145px;
+
+        padding:
+            10px 20px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .wedding-location {
+
+        padding:
+            65px 15px 80px;
+    }
+
+    .location-map {
+
+        height: 195px;
+    }
+
+    .location-title {
+
+        font-size: 19px;
+    }
+
+    .location-venue {
+
+        font-size: 17px;
+    }
+}
+/* =========================================
+   STAGE 5 — WEDDING LOCATION
+========================================= */
+
+.wedding-location {
+    position: relative;
+
+    min-height: 100vh;
+
+    padding: 95px 20px 110px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 18%,
+            rgba(255,255,255,0.95),
+            transparent 42%
+        ),
+        linear-gradient(
+            to bottom,
+            #f8f2e8,
+            #f5eee3
+        );
+
+    text-align: center;
+}
+
+
+/* =========================================
+   DECORATIVE GLOW
+========================================= */
+
+.wedding-location::before {
+    content: "";
+
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    top: -180px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.11),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.location-ornament {
+    position: relative;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 18px;
+
+    color: #c9aa70;
+
+    margin-bottom: 13px;
+}
+
+
+/* =========================================
+   KICKER
+========================================= */
+
+.location-kicker {
+    position: relative;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.location-title {
+    position: relative;
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 400;
+
+    color: #526e86;
+
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.location-divider {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 175px;
+
+    margin: 18px auto 32px;
+}
+
+.location-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.location-divider span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.location-divider i {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 14px;
+
+    font-style: normal;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   LOCATION CARD
+========================================= */
+
+.location-card {
+    position: relative;
+
+    width: min(100%, 390px);
+
+    padding: 30px 20px 25px;
+
+    border: 1px solid rgba(201,170,112,0.30);
+
+    background:
+        rgba(255,255,255,0.38);
+
+    box-shadow:
+        0 20px 50px rgba(82,110,134,0.08);
+
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================================
+   LOCATION ICON
+========================================= */
+
+.location-icon {
+    width: 42px;
+    height: 42px;
+
+    margin: 0 auto 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(201,170,112,0.55);
+
+    color: #526e86;
+
+    font-size: 21px;
+
+    background:
+        rgba(255,255,255,0.45);
+}
+
+
+/* =========================================
+   VENUE
+========================================= */
+
+.location-card h3 {
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 400;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   ADDRESS
+========================================= */
+
+.location-card p {
+    margin: 12px auto 22px;
+
+    max-width: 300px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+        font-size: 11px;
+
+    font-weight: 300;
+
+    line-height: 2;
+
+    color: #75685b;
+}
+
+
+/* =========================================
+   MAP PREVIEW
+========================================= */
+
+.map-preview {
+    position: relative;
+
+    width: 100%;
+    height: 205px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(82,110,134,0.18);
+
+    background:
+        #e9e4da;
+
+    box-shadow:
+        inset 0 0 35px rgba(82,110,134,0.08);
+}
+
+
+/* subtle map texture */
+
+.map-preview::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    opacity: 0.45;
+
+    background:
+        linear-gradient(
+            28deg,
+            transparent 42%,
+            rgba(255,255,255,0.75) 43%,
+            rgba(255,255,255,0.75) 45%,
+            transparent 46%
+        ),
+        linear-gradient(
+            145deg,
+            transparent 48%,
+            rgba(255,255,255,0.7) 49%,
+            rgba(255,255,255,0.7) 51%,
+            transparent 52%
+        );
+}
+
+
+/* =========================================
+   MAP ROADS
+========================================= */
+
+.map-road {
+    position: absolute;
+
+    height: 7px;
+
+    border-radius: 10px;
+
+    background:
+        rgba(255,255,255,0.9);
+
+    box-shadow:
+        0 0 0 1px rgba(180,170,150,0.16);
+}
+
+.road-one {
+    width: 125%;
+
+    top: 48%;
+    left: -15%;
+
+    transform: rotate(-18deg);
+}
+
+.road-two {
+    width: 90%;
+
+    top: 22%;
+    left: 18%;
+
+    transform: rotate(38deg);
+}
+
+.road-three {
+    width: 100%;
+
+    top: 76%;
+    left: -5%;
+
+    transform: rotate(8deg);
+}
+
+
+/* =========================================
+   MAP GLOW
+========================================= */
+
+.map-glow {
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.22),
+            transparent 68%
+        );
+
+    animation:
+        locationPulse 3s ease-in-out infinite;
+}
+
+@keyframes locationPulse {
+
+    0%,
+    100% {
+        transform:
+            translate(-50%, -50%)
+            scale(0.8);
+
+        opacity: 0.5;
+    }
+
+    50% {
+        transform:
+            translate(-50%, -50%)
+            scale(1.15);
+
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   MAP PIN
+========================================= */
+
+.map-pin {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 43px;
+    height: 43px;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(-45deg);
+
+    border-radius:
+        50% 50% 50% 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #7896ad,
+            #526e86
+        );
+
+    box-shadow:
+        0 8px 18px rgba(82,110,134,0.28);
+
+    z-index: 3;
+}
+
+.map-pin span {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+
+    color: #f8f2e8;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   MAP LABEL
+========================================= */
+
+.map-label {
+    position: absolute;
+
+    left: 50%;
+    top: calc(50% + 35px);
+
+    transform: translateX(-50%);
+
+    padding: 5px 10px;
+
+    white-space: nowrap;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 8px;
+
+    color: #526e86;
+
+    background:
+        rgba(255,255,255,0.72);
+
+    border:
+        1px solid rgba(201,170,112,0.25);
+}
+
+
+/* =========================================
+   MAP BUTTON
+========================================= */
+
+.location-map-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-width: 155px;
+
+    margin-top: 22px;
+
+    padding: 11px 22px;
+
+    text-decoration: none;
+
+    border: 1px solid rgba(82,110,134,0.38);
+
+    color: #526e86;
+
+    background:
+        rgba(255,255,255,0.42);
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    transition:
+        all 0.3s ease;
+}
+
+.location-map-button:hover {
+    background: #526e86;
+
+    color: #fff;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(82,110,134,0.16);
+}
+
+.map-arrow {
+    font-size: 15px;
+
+    line-height: 1;
+}
+
+
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
+.location-bottom-ornament {
+    margin-top: 45px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 17px;
+
+    color: rgba(201,170,112,0.65);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-location {
+        padding-top: 80px;
+        padding-bottom: 90px;
+    }
+
+    .location-title {
+        font-size: 20px;
+    }
+
+    .location-card {
+        width: 94%;
+
+        padding:
+            26px 16px
+            22px;
+    }
+
+    .map-preview {
+        height: 185px;
+    }
+
+    .location-card h3 {
+        font-size: 18px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .wedding-location {
+        padding-top: 70px;
+    }
+
+    .location-title {
+        font-size: 19px;
+    }
+
+    .location-card {
+        width: 96%;
+    }
+
+    .map-preview {
+        height: 175px;
+    }
+}
+/* =========================================
+   STAGE 6 — RSVP
+========================================= */
+
+.wedding-rsvp {
+
+    position: relative;
+
+    min-height: 100vh;
+
+    padding: 95px 20px 110px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255,255,255,0.96),
+            transparent 45%
+        ),
+        linear-gradient(
+            to bottom,
+            #f5eee3,
+            #f8f2e8
+        );
+
+    text-align: center;
+}
+
+
+/* =========================================
+   GLOW
+========================================= */
+
+.wedding-rsvp::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    top: -190px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.10),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.rsvp-ornament {
+
+    position: relative;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 18px;
+
+    color: #c9aa70;
+
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   KICKER
+========================================= */
+
+.rsvp-kicker {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+
+    margin-bottom: 8px;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.rsvp-title {
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 21px;
+
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.rsvp-divider {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    width: 175px;
+
+    margin: 18px auto 35px;
+}
+
+.rsvp-divider span {
+
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.rsvp-divider span:last-child {
+
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.65)
+        );
+}
+
+.rsvp-divider i {
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-style: normal;
+
+    font-size: 14px;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   QUESTION
+========================================= */
+
+.rsvp-question {
+
+    margin: 0 0 25px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 300;
+
+    color: #75685b;
+}
+
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.rsvp-options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: min(100%, 310px);
+}
+
+
+/* =========================================
+   OPTION BUTTON
+========================================= */
+
+.rsvp-option {
+
+    position: relative;
+
+    width: 100%;
+
+    min-height: 58px;
+
+    padding: 10px 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    cursor: pointer;
+
+    border: 1px solid rgba(201,170,112,0.35);
+
+    background:
+        rgba(255,255,255,0.40);
+
+    color: #526e86;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 300;
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.rsvp-option:hover {
+
+    transform: translateY(-2px);
+
+    background:
+        rgba(255,255,255,0.75);
+
+    box-shadow:
+        0 10px 25px rgba(82,110,134,0.09);
+}
+
+
+/* =========================================
+   OPTION ICON
+========================================= */
+
+.rsvp-option-icon {
+
+    font-family:
+    "Cormorant Garamond",
+        serif;
+
+    font-size: 23px;
+
+    color: #c9aa70;
+
+    line-height: 1;
+}
+
+
+/* =========================================
+   SELECTED
+========================================= */
+
+.rsvp-option.selected {
+
+    background: #526e86;
+
+    color: #fff;
+
+    border-color: #526e86;
+
+    box-shadow:
+        0 10px 25px rgba(82,110,134,0.18);
+}
+
+.rsvp-option.selected
+.rsvp-option-icon {
+
+    color: #f1dfb7;
+}
+
+
+/* =========================================
+   COMPANIONS
+========================================= */
+
+.rsvp-companions {
+
+    width: min(100%, 310px);
+
+    margin-top: 35px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(15px);
+
+    transition:
+        opacity .5s ease,
+        transform .5s ease;
+}
+
+.rsvp-companions.visible {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+.companions-title {
+
+    margin-bottom: 15px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    color: #75685b;
+}
+
+
+/* =========================================
+   COMPANION OPTIONS
+========================================= */
+
+.companion-options {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.companion-options button {
+
+    min-height: 44px;
+
+    border:
+        1px solid rgba(82,110,134,0.18);
+
+    background:
+        rgba(255,255,255,0.35);
+
+    color: #526e86;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 10px;
+
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition:
+        all .25s ease;
+}
+
+.companion-options button span {
+
+    margin-left: 7px;
+
+    color: #c9aa70;
+
+    font-size: 15px;
+}
+
+.companion-options button:hover {
+
+    background: #526e86;
+
+    color: white;
+}
+
+
+/* =========================================
+   SUCCESS
+========================================= */
+
+.rsvp-success {
+
+    display: none;
+
+    margin-top: 35px;
+
+    padding: 25px 20px;
+
+    width: min(100%, 310px);
+
+    border-top:
+        1px solid rgba(201,170,112,0.35);
+
+    border-bottom:
+        1px solid rgba(201,170,112,0.35);
+
+    animation:
+        rsvpSuccess .7s ease forwards;
+}
+
+.rsvp-success.visible {
+
+    display: block;
+}
+
+.success-icon {
+
+    margin-bottom: 12px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 25px;
+
+    color: #c9aa70;
+}
+
+.rsvp-success p {
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    line-height: 2;
+
+    color: #75685b;
+}
+
+
+@keyframes rsvpSuccess {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =========================================
+   BOTTOM ORNAMENT
+========================================= */
+
+.rsvp-bottom-ornament {
+
+    margin-top: 45px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 17px;
+
+    color: rgba(201,170,112,0.65);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-rsvp {
+
+        padding-top: 80px;
+
+        padding-bottom: 90px;
+    }
+
+    .rsvp-title {
+
+        font-size: 19px;
+    }
+
+    .rsvp-options {
+
+        width: 94%;
+    }
+
+    .rsvp-companions {
+
+        width: 94%;
+    }
+}
+/* =========================================
+   STAGE 6 — RSVP
+========================================= */
+
+.wedding-rsvp {
+    position: relative;
+
+    min-height: 100vh;
+
+    padding: 100px 22px 120px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(255,255,255,0.96),
+            transparent 45%
+        ),
+        linear-gradient(
+            to bottom,
+            #f8f2e8 0%,
+            #f4ecdf 100%
+        );
+}
+
+
+/* =========================================
+   SOFT DECORATIVE GLOW
+========================================= */
+
+.wedding-rsvp::before {
+    content: "";
+
+    position: absolute;
+
+    width: 380px;
+    height: 380px;
+
+    top: -190px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.11),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.rsvp-ornament {
+    position: relative;
+
+    margin-bottom: 8px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 40px;
+
+    color: rgba(201,170,112,0.72);
+}
+
+
+/* =========================================
+   KICKER
+========================================= */
+
+.rsvp-kicker {
+    position: relative;
+
+    margin: 0 0 10px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 10px;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.rsvp-title {
+    position: relative;
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 400;
+
+    line-height: 1.9;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.rsvp-divider {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 11px;
+
+    width: 185px;
+
+    margin: 22px auto 48px;
+}
+
+.rsvp-divider span {
+    display: block;
+
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.58)
+        );
+}
+
+.rsvp-divider span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.58)
+        );
+}
+
+.rsvp-divider i {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 13px;
+
+    font-style: normal;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   GROUP
+========================================= */
+
+.rsvp-group {
+    position: relative;
+
+    width: min(100%, 360px);
+
+    margin-bottom: 38px;
+}
+
+
+/* =========================================
+   QUESTION
+========================================= */
+
+.rsvp-question {
+    margin: 0 0 18px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 13px;
+
+    font-weight: 400;
+
+    color: #675d52;
+
+    line-height: 2;
+}
+
+
+/* =========================================
+   OPTIONS
+========================================= */
+
+.rsvp-options {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    width: 100%;
+}
+
+
+/* =========================================
+   OPTION
+========================================= */
+
+.rsvp-option {
+    width: 100%;
+
+    min-height: 56px;
+
+    padding: 12px 18px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    border: 1px solid rgba(201,170,112,0.30);
+
+    border-radius: 2px;
+
+    background:
+        rgba(255,255,255,0.34);
+
+    box-shadow:
+        0 8px 24px rgba(96,127,153,0.045);
+
+    color: #675d52;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 300;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+/* =========================================
+   OPTION ICON
+========================================= */
+
+.rsvp-option-icon {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 25px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 20px;
+
+    color: #66829a;
+}
+
+
+/* =========================================
+   HOVER
+========================================= */
+
+.rsvp-option:hover {
+    transform: translateY(-2px);
+
+    border-color:
+        rgba(201,170,112,0.65);
+
+    background:
+        rgba(255,255,255,0.72);
+
+    box-shadow:
+        0 10px 28px rgba(96,127,153,0.09);
+}
+
+
+/* =========================================
+   SELECTED
+========================================= */
+
+.rsvp-option.selected {
+    border-color: #c9aa70;
+
+    background:
+        rgba(201,170,112,0.10);
+
+    color: #526e86;
+
+    box-shadow:
+        0 10px 28px rgba(201,170,112,0.10);
+}
+
+.rsvp-option.selected .rsvp-option-icon {
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   SUBMIT
+========================================= */
+
+.rsvp-submit {
+    position: relative;
+
+    margin-top: 5px;
+
+    min-width: 170px;
+
+    padding: 13px 28px;
+
+    border: 1px solid rgba(201,170,112,0.65);
+
+    border-radius: 1px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #66829a,
+            #526e86
+        );
+
+    color: #f8f2e8;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 300;
+
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 25px rgba(82,110,134,0.18);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rsvp-submit:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 30px rgba(82,110,134,0.25);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .wedding-rsvp {
+        padding:
+            85px
+            18px
+            100px;
+    }
+
+    .rsvp-title {
+        font-size: 20px;
+    }
+
+    .rsvp-divider {
+        margin-bottom: 42px;
+    }
+
+    .rsvp-group {
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .rsvp-option {
+        min-height: 54px;
+
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .wedding-rsvp {
+        padding-top: 70px;
+    }
+
+    .rsvp-title {
+        font-size: 19px;
+    }
+
+    .rsvp-option {
+        min-height: 52px;
+
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+}
+/* =========================================
+   INVITATION CODE — LUXURY DESIGN
+========================================= */
+
+.invitation-code-section {
+    position: relative;
+
+    min-height: 78vh;
+
+    padding: 95px 22px 110px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255,255,255,0.98) 0%,
+            rgba(255,255,255,0.55) 28%,
+            transparent 62%
+        ),
+        linear-gradient(
+            to bottom,
+            #f8f2e8 0%,
+            #f4ecdf 100%
+        );
+}
+
+
+/* =========================================
+   DECORATIVE LIGHT
+========================================= */
+
+.invitation-code-section::before {
+    content: "";
+
+    position: absolute;
+
+    width: 430px;
+    height: 430px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(201,170,112,0.09),
+            transparent 68%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   GOLD FRAME
+========================================= */
+
+.invitation-code-section::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 25px;
+
+    border: 1px solid rgba(201,170,112,0.20);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   ORNAMENT
+========================================= */
+
+.invitation-code-ornament {
+    position: relative;
+    z-index: 2;
+
+    margin-bottom: 12px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 43px;
+
+    line-height: 1;
+
+    color: rgba(201,170,112,0.75);
+
+    text-shadow:
+        0 1px 0 rgba(255,255,255,0.8);
+}
+
+
+/* =========================================
+   KICKER
+========================================= */
+
+.invitation-code-kicker {
+    position: relative;
+    z-index: 2;
+
+    margin: 0 0 9px;
+
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 10px;
+
+    font-weight: 400;
+
+    letter-spacing: 4px;
+
+    color: #8c8174;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.invitation-code-title {
+    position: relative;
+    z-index: 2;
+
+    margin: 0;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 23px;
+
+    font-weight: 300;
+
+    line-height: 2;
+
+    color: #526e86;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.invitation-code-divider {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 190px;
+
+    margin: 20px auto 25px;
+}
+
+.invitation-code-divider span {
+    height: 1px;
+
+    flex: 1;
+
+    background:
+        linear-gradient(
+            to left,
+            transparent,
+            rgba(201,170,112,0.60)
+        );
+}
+
+.invitation-code-divider span:last-child {
+    background:
+        linear-gradient(
+            to right,
+            transparent,
+            rgba(201,170,112,0.60)
+        );
+}
+
+.invitation-code-divider i {
+    font-family:
+        "Cormorant Garamond",
+        serif;
+
+    font-size: 12px;
+
+    font-style: normal;
+
+    color: #c9aa70;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.invitation-code-text {
+    position: relative;
+    z-index: 2;
+
+    margin: 0 0 24px;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 300;
+
+    line-height: 2;
+
+    color: #817568;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
+
+.invitation-code-form {
+    position: relative;
+    z-index: 2;
+
+    width: min(100%, 280px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 15px;
+}
+
+
+/* =========================================
+   CODE INPUT
+   ========================================= */
+
+#invitation-code-input {
+    width: 100%;
+
+    height: 62px;
+
+    padding: 0 20px;
+
+    border: 1px solid rgba(201,170,112,0.42);
+
+    border-radius: 1px;
+
+    outline: none;
+
+    background:
+        rgba(255,255,255,0.52);
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,0.8),
+        0 10px 30px rgba(82,110,134,0.05);
+
+    font-family:
+        "Montserrat",
+        sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 400;
+
+    letter-spacing: 8px;
+
+    text-align: center;
+
+    color: #526e86;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+#invitation-code-input::placeholder {
+    color: rgba(82,110,134,0.25);
+
+    letter-spacing: 8px;
+}
+
+#invitation-code-input:focus {
+    border-color:
+        rgba(201,170,112,0.80);
+
+    background:
+        rgba(255,255,255,0.78);
+
+    box-shadow:
+        0 0 0 3px rgba(201,170,112,0.07),
+        0 12px 32px rgba(82,110,134,0.08);
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+#invitation-code-button {
+    width: 155px;
+
+    height: 46px;
+
+    border: 1px solid rgba(201,170,112,0.65);
+
+    border-radius: 1px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #66829a,
+            #526e86
+        );
+
+    color: #f8f2e8;
+
+    font-family:
+        "Vazirmatn",
+        sans-serif;
+
+    font-size: 11px;
+
+    font-weight: 300;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 24px rgba(82,110,134,0.18);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#invitation-code-button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 14px 30px rgba(82,110,134,0.25);
+}
+
+#invitation-code-button:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   INVITATION RESULT — LUXURY
+========================================= */
+
+.invitation-code-result {
+    position: relative;
+    z-index: 5;
+
+    width: min(100%, 340px);
+
+    min-height: 55px;
+
+    margin-top: 25px;
+
+    padding: 12px 18px;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    line-height: 2.2;
+
+    color: #526e86;
+
+    opacity: 0;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.invitation-code-result.success,
+.invitation-code-result.error {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   SUCCESS GLOW
+========================================= */
+
+.invitation-code-result.success {
+    color: #526e86;
+
+    text-shadow:
+        0 1px 12px rgba(201,170,112,0.25);
+}
+
+
+/* =========================================
+   ERROR
+========================================= */
+
+.invitation-code-result.error {
+    color: #8b6d62;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .invitation-code-section {
+        min-height: 75vh;
+
+        padding:
+            80px
+            20px
+            95px;
+    }
+
+    .invitation-code-section::after {
+        inset: 18px;
+    }
+
+    .invitation-code-title {
+        font-size: 40px;
+    }
+
+    .invitation-code-input {
+        height: 60px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .invitation-code-section {
+        padding-top: 65px;
+    }
+
+    .invitation-code-title {
+        font-size: 20px;
+    }
+
+    #invitation-code-input {
+        height: 58px;
+
+        font-size: 20px;
+
+        letter-spacing: 7px;
+    }
+
+    #invitation-code-button {
+        width: 145px;
+    }
+
+}
+/* =========================================
+   INVITATION CELEBRATION
+========================================= */
+
+.invitation-celebration {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 9999;
+
+    pointer-events: none;
+
+    overflow: hidden;
+
+    opacity: 0;
+}
+
+
+/* PARTICLE */
+
+.celebration-particle {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: #c9aa70;
+
+    box-shadow:
+        0 0 8px rgba(201,170,112,0.7);
+
+    animation:
+        celebrationParticle
+        1.5s
+        cubic-bezier(.2,.8,.3,1)
+        forwards;
+}
+
+
+@keyframes celebrationParticle {
+
+    0% {
+
+        transform:
+            translate(0,0)
+            scale(0);
+
+        opacity: 0;
+
+    }
+
+    15% {
+
+        opacity: 1;
+
+        transform:
+            translate(0,0)
+            scale(1);
+
+    }
+
+    100% {
+
+        transform:
+            translate(
+                var(--x),
+                var(--y)
+            )
+            rotate(
+                var(--rotate)
+            )
+            scale(0.4);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+/* CENTER FLASH */
+
+.invitation-celebration.flash::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 40px;
+    height: 40px;
+
+    border-radius: 50%;
+
+    transform:
+        translate(-50%,-50%)
+        scale(0);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,255,255,0.95),
+            rgba(201,170,112,0.45),
+            transparent 70%
+        );
+
+    animation:
+        celebrationFlash
+        0.8s
+        ease-out
+        forwards;
+
+}
+
+
+@keyframes celebrationFlash {
+
+    0% {
+
+        transform:
+            translate(-50%,-50%)
+            scale(0);
+
+        opacity: 1;
+
+    }
+
+    60% {
+
+        transform:
+            translate(-50%,-50%)
+            scale(12);
+
+        opacity: 0.7;
+
+    }
+
+    100% {
+
+        transform:
+            translate(-50%,-50%)
+            scale(25);
+
+        opacity: 0;
+
+    }
+
+}
+/* =========================================
+   LUXURY TYPOGRAPHY + SCROLL ANIMATIONS
+========================================= */
+
+/* ---------- MAIN TITLES ---------- */
+
+.details-title {
+    font-size: 28px;
+    line-height: 1.9;
+}
+
+.timeline-title {
+    font-size: 25px;
+    line-height: 1.8;
+}
+
+.details-kicker,
+.timeline-kicker {
+    font-size: 12px;
+}
+
+/* ---------- HERO ---------- */
+
+.introduction-text {
+    font-size: 14px;
+    line-height: 2.3;
+}
+
+.hero-love-text {
+    font-size: 23px;
+    line-height: 2.6;
+}
+
+.couple-name {
+    font-size: 45px;
+}
+
+/* ---------- WEDDING DATE ---------- */
+
+.date-side span {
+    font-size: 12px;
+}
+
+.date-number {
+    font-size: 52px;
+}
+
+.date-year {
+    font-size: 43px;
+}
+
+/* ---------- MESSAGE ---------- */
+
+.details-message {
+    font-size: 14px;
+    line-height: 2.4;
+}
+
+/* ---------- COUNTDOWN ---------- */
+
+.countdown-item strong {
+    font-size: 30px;
+}
+
+.countdown-item span {
+    font-size: 10px;
+}
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.scroll-reveal {
+    opacity: 0;
+
+    transform:
+        translateY(35px);
+
+    transition:
+        opacity 0.9s ease,
+        transform 1s cubic-bezier(.22,.61,.36,1);
+}
+
+.scroll-reveal.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* ---------- SOFT SCALE ---------- */
+
+.scroll-scale {
+    opacity: 0;
+
+    transform:
+        scale(0.96)
+        translateY(20px);
+
+    transition:
+        opacity 1s ease,
+        transform 1.1s cubic-bezier(.22,.61,.36,1);
+}
+
+.scroll-scale.visible {
+    opacity: 1;
+
+    transform:
+        scale(1)
+        translateY(0);
+}
+
+
+/* ---------- STAGGER ---------- */
+
+.scroll-delay-1 {
+    transition-delay: 0.1s;
+}
+
+.scroll-delay-2 {
+    transition-delay: 0.2s;
+}
+
+.scroll-delay-3 {
+    transition-delay: 0.3s;
+}
+
+.scroll-delay-4 {
+    transition-delay: 0.4s;
+}
+
+
+/* =========================================
+   MOBILE TYPOGRAPHY
+========================================= */
+
+@media (max-width: 600px) {
+
+    .couple-name {
+        font-size: 42px;
+    }
+
+    .introduction-text {
+        font-size: 13px;
+    }
+
+    .hero-love-text {
+        font-size: 22px;
+        line-height: 2.5;
+    }
+
+    .details-title {
+        font-size: 25px;
+    }
+
+    .timeline-title {
+        font-size: 22px;
+    }
+
+    .details-message {
+        font-size: 14px;
+    }
+
+    .date-number {
+        font-size: 50px;
+    }
+
+    .date-year {
+        font-size: 41px;
+    }
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .couple-name {
+        font-size: 38px;
+    }
+
+    .hero-love-text {
+        font-size: 21px;
+    }
+
+    .details-title {
+        font-size: 23px;
+    }
+
+    .timeline-title {
+        font-size: 21px;
+    }
+}
+
+/* =========================================
+   TIMELINE — LUXURY STAGGER ANIMATION
+========================================= */
+
+.minimal-timeline-item {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.9s cubic-bezier(.22,.61,.36,1);
+}
+
+
+/* وقتی Timeline وارد صفحه شد */
+
+.minimal-timeline.visible
+.minimal-timeline-item {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+
+/* یکی‌یکی وارد شوند */
+
+.minimal-timeline.visible
+.minimal-timeline-item:nth-child(1) {
+    transition-delay: 0.05s;
+}
+
+.minimal-timeline.visible
+.minimal-timeline-item:nth-child(2) {
+    transition-delay: 0.18s;
+}
+
+.minimal-timeline.visible
+.minimal-timeline-item:nth-child(3) {
+    transition-delay: 0.31s;
+}
+
+.minimal-timeline.visible
+.minimal-timeline-item:nth-child(4) {
+    transition-delay: 0.44s;
+}
+
+.minimal-timeline.visible
+.minimal-timeline-item:nth-child(5) {
+    transition-delay: 0.57s;
+}
+
+
+/* =========================================
+   ICON MICRO ANIMATION
+========================================= */
+
+.minimal-timeline.visible
+.minimal-icon {
+    animation:
+        timelineIconIn
+        0.8s
+        cubic-bezier(.22,.61,.36,1)
+        both;
+}
+
+
+@keyframes timelineIconIn {
+
+    0% {
+        transform:
+            scale(0.75)
+            rotate(-8deg);
+        opacity: 0;
+    }
+
+    70% {
+        transform:
+            scale(1.04)
+            rotate(2deg);
+    }
+
+    100% {
+        transform:
+            scale(1)
+            rotate(0);
+        opacity: 1;
+    }
+}
+/* =========================================
+   GUEST NAME FIELD
+========================================= */
+
+.guest-name-field {
+    width: min(100%, 360px);
+    margin: 0 auto 24px;
+    text-align: center;
+}
+
+.guest-name-field label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 14px;
+
+    color: #526e86;
+
+    letter-spacing: 0.2px;
+}
+
+.guest-name-field input {
+    width: 100%;
+
+    height: 56px;
+
+    padding: 0 20px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(82, 110, 134, 0.35);
+
+    border-radius: 4px;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    color: #526e86;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 15px;
+
+    text-align: center;
+
+    outline: none;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.guest-name-field input::placeholder {
+    color: rgba(82, 110, 134, 0.55);
+}
+
+.guest-name-field input:focus {
+    border-color: #526e86;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    box-shadow:
+        0 8px 25px rgba(82, 110, 134, 0.08);
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .guest-name-field {
+        width: min(88%, 340px);
+    }
+
+    .guest-name-field input {
+        height: 54px;
+
+        font-size: 14px;
+    }
+}
+/* =========================================
+   LUXURY GUEST NAME INPUT
+========================================= */
+
+.guest-name-wrapper {
+    width: min(360px, 88%);
+    margin: 0 auto 22px;
+    text-align: center;
+    position: relative;
+}
+
+.guest-name-wrapper label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 14px;
+
+    font-weight: 400;
+
+    letter-spacing: 0.3px;
+
+    color: #526e86;
+}
+
+#guest-name {
+    width: 100%;
+
+    height: 58px;
+
+    padding: 0 22px;
+
+    box-sizing: border-box;
+
+    border: 1px solid rgba(82, 110, 134, 0.35);
+
+    border-radius: 14px;
+
+    outline: none;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.92),
+            rgba(248,246,241,0.82)
+        );
+
+    color: #3f5569;
+
+    font-family: "Vazirmatn", sans-serif;
+
+    font-size: 16px;
+
+    font-weight: 400;
+
+    text-align: center;
+
+    direction: rtl;
+
+    box-shadow:
+        0 8px 25px rgba(82, 110, 134, 0.08);
+
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        transform 0.35s ease,
+        background 0.35s ease;
+}
+
+#guest-name::placeholder {
+    color: rgba(82, 110, 134, 0.55);
+
+    font-size: 14px;
+}
+
+#guest-name:focus {
+    border-color: rgba(82, 110, 134, 0.65);
+
+    background: #ffffff;
+
+    box-shadow:
+        0 10px 30px rgba(82, 110, 134, 0.14),
+        0 0 0 3px rgba(82, 110, 134, 0.06);
+
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .guest-name-wrapper {
+        width: min(340px, 88%);
+        margin-bottom: 20px;
+    }
+
+    .guest-name-wrapper label {
+        font-size: 13px;
+    }
+
+    #guest-name {
+        height: 56px;
+
+        font-size: 15px;
+
+        border-radius: 13px;
+    }
+
+    #guest-name::placeholder {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .guest-name-wrapper {
+        width: 90%;
+    }
+
+    #guest-name {
+        height: 53px;
+
+        font-size: 14px;
+    }
+
+}
