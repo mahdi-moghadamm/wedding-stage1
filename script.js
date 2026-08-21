@@ -981,3 +981,135 @@ scrollRevealElements.forEach(
 
     }
 );
+/* =====================================================
+   🌸 REAL WEDDING PETAL RAIN
+===================================================== */
+
+const petalsContainer =
+    document.getElementById("petals-container");
+
+
+function createPetal() {
+
+    if (!petalsContainer) return;
+
+
+    const petal =
+        document.createElement("div");
+
+
+    petal.className =
+        "real-petal";
+
+
+    /* اندازه تصادفی */
+
+    const size =
+        Math.random() * 8 + 8;
+
+
+    /* محل شروع */
+
+    const left =
+        Math.random() * 100;
+
+
+    /* سرعت سقوط */
+
+    const duration =
+        Math.random() * 5 + 6;
+
+
+    /* حرکت چپ و راست */
+
+    const drift =
+        (Math.random() * 160 - 80) + "px";
+
+
+    /* چرخش */
+
+    const rotation =
+        Math.random() * 720 - 360;
+
+
+    petal.style.left =
+        left + "%";
+
+
+    petal.style.width =
+        size + "px";
+
+
+    petal.style.height =
+        size * 1.45 + "px";
+
+
+    petal.style.setProperty(
+        "--drift",
+        drift
+    );
+
+
+    petal.style.setProperty(
+        "--rotation",
+        rotation + "deg"
+    );
+
+
+    petal.style.animationDuration =
+        duration + "s, " +
+        (Math.random() * 2 + 2) + "s";
+
+
+    petalsContainer.appendChild(
+        petal
+    );
+
+
+    setTimeout(() => {
+
+        petal.remove();
+
+    }, duration * 1000 + 1000);
+
+}
+
+
+/* =====================================================
+   شروع بارش
+===================================================== */
+
+function startPetalRain() {
+
+
+    /* گلبرگ اولیه */
+
+    for (
+        let i = 0;
+        i < 25;
+        i++
+    ) {
+
+        setTimeout(() => {
+
+            createPetal();
+
+        }, i * 120);
+
+    }
+
+
+    /* ادامه بارش */
+
+    setInterval(() => {
+
+        createPetal();
+
+    }, 350);
+
+}
+
+
+/* اجرا */
+
+startPetalRain();
